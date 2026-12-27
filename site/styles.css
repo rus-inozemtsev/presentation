@@ -1,7 +1,7 @@
 /**
  * @see https://tailwindcss.com/docs/theme
  * @see https://tailwindcss.com/docs/adding-custom-styles#adding-custom-variants
- * @see https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap
+ * @see https://developer.mozilla.org/en-US/docs/Web/CSS/@media/pointer
  */
 @import "tailwindcss";
 
@@ -21,6 +21,9 @@
 }
 
 @custom-variant touch (@media (pointer: coarse));
+
+/** Phone or tablet in the portrait orientation. */
+@custom-variant upright (@media (orientation: portrait) and (hover: none) and (pointer: coarse));
 
 @theme {
   --font-sans: "Commissioner", ui-sans-serif, system-ui, sans-serif;
@@ -51,24 +54,48 @@
 }
 
 /** Size of a slide: the text and the spacing follow the smaller side of the window. */
-@media (orientation: landscape) {
+html {
+  font-size: min(1.25vw, 2.2222dvh);
+}
+
+@variant upright {
   html {
-    font-size: min(1.25vw, 2.2222dvh);
+    font-size: 100%;
   }
 }
 
+:root {
+  --gutter: max(
+    5rem,
+    (100vw - 96rem) / 2,
+    env(safe-area-inset-left),
+    env(safe-area-inset-right)
+  );
+}
+
 @layer components {
+  /** Row of the slides. Each of them takes the whole window. */
+  .deck {
+    display: flex;
+    height: 100%;
+    touch-action: pinch-zoom;
+    transform: translateX(calc(var(--slide, 0) * -100% + var(--drag, 0px)));
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .deck[data-dragged] {
+    transition: none;
+  }
+
+  /** Slide with the contents in the middle of a window that is taller than 16:9. */
   .slide {
-    padding-top: 3.5rem;
-    padding-right: max(5rem, env(safe-area-inset-right));
-    padding-bottom: max(3.5rem, env(safe-area-inset-bottom));
-    padding-left: max(5rem, env(safe-area-inset-left));
+    padding: calc(max(0rem, (100dvh - 45rem) / 2) + 3.5rem) var(--gutter);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
-    scroll-behavior: auto !important;
+    transition: none !important;
   }
 }

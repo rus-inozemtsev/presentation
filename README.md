@@ -10,8 +10,8 @@ Presentations of Plotno for partners and investors, available at <https://presen
 
 - `site/<name>/index.html` is a presentation, one `section` per slide. To make a new one, copy `site/template`.
 - `site/styles.css` has the fonts and the size of a slide: `rem` depends on the window, so a slide keeps its proportions on any screen.
-- `site/deck.js` turns the slides with the keys and the buttons. A swipe is the scrolling of the browser.
-- In the portrait orientation the page asks to rotate the device.
+- `site/deck.js` turns one slide at a time with the keys, the buttons, a wheel, a trackpad and a swipe.
+- A phone or a tablet in the portrait orientation asks to rotate the device.
 
 ## Commands
 
