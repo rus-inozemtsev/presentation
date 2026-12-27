@@ -12,11 +12,11 @@
   font-display: swap;
 }
 
-/** Commissioner with the flared strokes of its own FLAR and VOLM axes. */
+/** Commissioner with the flared strokes of its own FLAR axis. */
 @font-face {
   font-family: "Commissioner Display";
   src: url("/fonts/commissioner-display.woff2") format("woff2");
-  font-weight: 400 700;
+  font-weight: 300 600;
   font-display: swap;
 }
 
@@ -30,13 +30,16 @@
   --font-display:
     "Commissioner Display", "Commissioner", ui-sans-serif, system-ui, sans-serif;
 
-  --animate-stitch: stitch 350ms ease-out backwards;
+  --animate-reveal: reveal 1400ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   --animate-turn: turn 3s ease-in-out infinite;
 
-  @keyframes stitch {
+  @keyframes reveal {
     from {
-      opacity: 0;
-      transform: scale(0.3);
+      clip-path: circle(0%);
+    }
+
+    to {
+      clip-path: circle(75%);
     }
   }
 
