@@ -1,0 +1,15 @@
+{
+  "name": "presentation",
+  "version": "0.1.0",
+  "private": true,
+  "license": "LicenseRef-PolyForm-Strict-1.0.0-with-additional-permissions",
+  "scripts": {
+    "build": "rm -rf dist && cp -R site dist && tailwindcss --input site/styles.css --output dist/styles.css --minify",
+    "check": "bun lint && bun fmt --check"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  },
+  "packageManager": "bun@1.5.0"
+}

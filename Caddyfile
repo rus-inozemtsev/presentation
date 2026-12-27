@@ -1,0 +1,14 @@
+# @see https://caddyserver.com/docs/caddyfile/directives/file_server
+# @see https://caddyserver.com/docs/caddyfile/directives/try_files
+{
+	admin off
+	auto_https off
+}
+
+:3000 {
+	root * /srv
+	encode zstd gzip
+	header Cache-Control "no-cache"
+	try_files {path} {path}/index.html
+	file_server
+}

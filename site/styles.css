@@ -1,0 +1,74 @@
+/**
+ * @see https://tailwindcss.com/docs/theme
+ * @see https://tailwindcss.com/docs/adding-custom-styles#adding-custom-variants
+ * @see https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap
+ */
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Commissioner";
+  src: url("/fonts/commissioner.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/** Commissioner with the flared strokes of its own FLAR and VOLM axes. */
+@font-face {
+  font-family: "Commissioner Display";
+  src: url("/fonts/commissioner-display.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@custom-variant touch (@media (pointer: coarse));
+
+@theme {
+  --font-sans: "Commissioner", ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    "Commissioner Display", "Commissioner", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-stitch: stitch 350ms ease-out backwards;
+  --animate-turn: turn 3s ease-in-out infinite;
+
+  @keyframes stitch {
+    from {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+  }
+
+  @keyframes turn {
+    0%,
+    25% {
+      transform: rotate(0deg);
+    }
+
+    60%,
+    100% {
+      transform: rotate(-90deg);
+    }
+  }
+}
+
+/** Size of a slide: the text and the spacing follow the smaller side of the window. */
+@media (orientation: landscape) {
+  html {
+    font-size: min(1.25vw, 2.2222dvh);
+  }
+}
+
+@layer components {
+  .slide {
+    padding-top: 3.5rem;
+    padding-right: max(5rem, env(safe-area-inset-right));
+    padding-bottom: max(3.5rem, env(safe-area-inset-bottom));
+    padding-left: max(5rem, env(safe-area-inset-left));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
