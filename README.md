@@ -15,7 +15,7 @@ Presentations of Plotno for partners and investors, available at <https://presen
 
 ## Commands
 
-- `bun run build` writes the site to `dist`
+- `bun run build` writes the site to `dist` and adds a hash of the contents to the addresses of the styles and the script, so browsers do not mix the versions
 - `bun run check` runs the linter and checks the formatting
 
 A push to `main` deploys the site through Dokploy.

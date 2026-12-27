@@ -4,7 +4,7 @@
   "private": true,
   "license": "LicenseRef-PolyForm-Strict-1.0.0-with-additional-permissions",
   "scripts": {
-    "build": "rm -rf dist && cp -R site dist && tailwindcss --input site/styles.css --output dist/styles.css --minify",
+    "build": "bun build.js",
     "check": "bun lint && bun fmt --check"
   },
   "devDependencies": {
